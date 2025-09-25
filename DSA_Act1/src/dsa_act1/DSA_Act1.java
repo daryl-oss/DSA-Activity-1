@@ -8,7 +8,7 @@ import java.util.Scanner;
 
 /**
  *
- * @author admin
+ * davexd
  */
 public class DSA_Act1 {
 
@@ -20,25 +20,23 @@ public class DSA_Act1 {
 
         int[] newArray = new int[array.length + 1];
 
-        // Shift elements rightward
+      
         for (int i = array.length - 1; i >= position; i--) {
             newArray[i + 1] = array[i];
         }
 
-        // Copy elements before position
+       
         for (int i = 0; i < position; i++) {
             newArray[i] = array[i];
         }
 
-        // Insert the value
+       
         newArray[position] = value;
 
         return newArray;
     }
 
-    // Task 2: Delete at Position
-    // Pseudocode Implementation
-    // Complexity: O(n) in worst case (shifting elements).
+    
     public static int[] deleteAtPosition(int[] array, int position) {
         if (position < 0 || position >= array.length) {
             System.out.println("⚠ Invalid position!");
@@ -47,12 +45,12 @@ public class DSA_Act1 {
 
         int[] newArray = new int[array.length - 1];
 
-        // Shift elements leftward
+      
         for (int i = position; i < array.length - 1; i++) {
             array[i] = array[i + 1];
         }
 
-        // Copy all but last element
+     
         for (int i = 0; i < newArray.length; i++) {
             newArray[i] = array[i];
         }
@@ -60,9 +58,7 @@ public class DSA_Act1 {
         return newArray;
     }
 
-    // Task 3: Find Maximum and Minimum
-    // Pseudocode Implementation
-    // Complexity: O(n) since every element must be checked.
+   
     public static void findMaxMin(int[] array) {
         int max = array[0];
         int min = array[0];
@@ -80,7 +76,7 @@ public class DSA_Act1 {
         System.out.println(" Minimum = " + min);
     }
 
-    // Utility: Print array
+    
     public static void printArray(int[] array) {
         if (array.length == 0) {
             System.out.println("⚠ Array is empty!");
@@ -92,7 +88,7 @@ public class DSA_Act1 {
         System.out.println();
     }
 
-    // Main Method
+  
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
@@ -101,7 +97,7 @@ public class DSA_Act1 {
         System.out.println("Original Array:");
         printArray(arr);
 
-        // Insert
+      
         System.out.print("\nEnter position to insert: ");
         int posInsert = sc.nextInt();
         System.out.print("Enter value to insert: ");
@@ -110,17 +106,18 @@ public class DSA_Act1 {
         System.out.println("Array after insertion:");
         printArray(arr);
 
-        // Delete
+      
         System.out.print("\nEnter position to delete: ");
         int posDelete = sc.nextInt();
         arr = deleteAtPosition(arr, posDelete);
         System.out.println("Array after deletion:");
         printArray(arr);
 
-        // Find Max and Min
+        
         System.out.println("\nFinding Max and Min:");
         findMaxMin(arr);
 
         sc.close();
     }
+
 }
